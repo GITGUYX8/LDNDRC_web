@@ -784,6 +784,25 @@
         ".github/PULL_REQUEST_TEMPLATE.md"
       ],
       "verify": "test -f CONTRIBUTING.md && test -f .github/PULL_REQUEST_TEMPLATE.md && echo \"contribution workflow is present\""
+    },
+    {
+      "id": "local-setup",
+      "title": "Run it locally, start to end",
+      "domain": "direction",
+      "status": "shipped",
+      "spine": false,
+      "minutes": 8,
+      "glyph": "terminal",
+      "summary": "Toolchain, the one-laptop demo, the panel dev loop, and the proof commands — the full contributor on-ramp.",
+      "requires": [
+        "contributing"
+      ],
+      "sources": [
+        "CONTRIBUTING.md",
+        "README.md",
+        "docs/local-cluster-headlamp.md"
+      ],
+      "verify": "go version && node --version && docker info >/dev/null && kubectl version --client >/dev/null && k3d version >/dev/null && echo \"toolchain ready\""
     }
   ]
 }

@@ -1,5 +1,7 @@
 Contribution is a first-class route through LDNDRC, not an afterthought. The project is a workshop platform, so a useful contribution makes the next workshop safer, clearer, or easier to reproduce.
 
+New here and want to run the project before changing it? Start with [[local-setup]] — the end-to-end local on-ramp from toolchain to a verified demo.
+
 ## Start with the smallest slice
 
 Read `CONTRIBUTING.md`, then choose one focused change. Good contributions include a corrected command, a hermetic test, a failure-mode explanation, a manifest improvement, or one independently reviewable feature.
