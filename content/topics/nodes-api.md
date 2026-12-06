@@ -1,10 +1,11 @@
 A laptop that wants to become a Host has no credential. The nodes API is built around that fact: it lets strangers knock, but only an operator can open the door.
 
-## The four states
+## The states
 
 ```text
 register → pending → approved → joined
-                 └─▶ denied
+                  └─▶ denied
+                approved ─▶ expired   (never joined within the token TTL)
 ```
 
 ## Register — unauthenticated by design
@@ -17,7 +18,7 @@ curl -X POST $BASE/api/nodes/register \
 # → {"id":"<id>","status":"pending"}
 ```
 
-This endpoint is rate-limited and can require an optional pre-shared `JOIN_KEY`. It cannot be CSRF-protected, because the caller has no session yet.
+This endpoint is rate-limited and can require an optional pre-shared `JOIN_KEY`. It cannot be CSRF-protected, because the caller has no session yet. Re-registering the same hardware fingerprint returns the same record unchanged — re-runs are safe, and *that* is also why the fingerprint must include the machine profile: the same laptop with different declared specs is a different record.
 
 ## Approve — operator only
 
@@ -28,17 +29,37 @@ curl -X POST $BASE/api/nodes/<id>/deny -H "Authorization: Bearer $TOKEN" -d '{"r
 
 Approval is a human decision, and it is the security boundary. Hardware checks tell you whether a machine *can* be a Host; this tells you whether it *may* be one.
 
-## Poll — the token mint
+## Poll — the token, kept and re-served
 
 ```bash
 curl $BASE/api/nodes/<id>
 # {"status":"approved","k3s_url":"https://192.168.1.50:6443",
-#  "k3s_token":"K10...","node_name":"ldndrc-<id>"}
+#  "k3s_token":"K10...","node_name":"ldndrc-<id>",
+#  "image":"ldndrc/ros2-gz:<sha>","registry":"http://<master-ip>:5000",
+#  "can_pull":true,"queue_position":0}
 ```
 
-The K3s token is minted on the **first poll after approval**. It is short-lived and single-use from the client's perspective: the laptop joins, and the token is no longer useful.
+The token is minted on the **first poll after approval** — but it is then **kept server-side and re-served on every approved poll** (never exposed in admin listings). A laptop whose terminal died mid-join re-runs the script and receives the same ticket without re-approval. A stale token is re-minted only after its TTL passes, and an approved laptop that never joins ages out to `expired`.
 
-If `K3S_JOIN_URL` is unset, approved polls answer `503`. That is a configuration error, not a bug.
+If `K3S_JOIN_URL` is unset *and* the panel cannot detect its LAN address, approved polls answer `503`. That is a configuration error, not a bug.
+
+## The pull queue — turn-taking for a 2.4 GB download
+
+Approved and joined polls also carry the image pre-pull turn info:
+
+- `image` + `registry` — what to pull and from where (the LAN registry, announced automatically by the panel),
+- `can_pull` — a free slot exists (`IMAGE_PULL_CONCURRENCY`, default 2), or this host is already pulling,
+- `queue_position` — how many fresh pullers are ahead.
+
+Progress is reported back:
+
+```bash
+curl -X POST $BASE/api/nodes/<id>/pull-status \
+  -H 'Content-Type: application/json' -d '{"event":"started"}'
+# events: started → done | failed   (same id-knowledge auth as diagnostics)
+```
+
+A "pulling" slot older than 30 minutes auto-frees, so an abandoned laptop never jams the queue. See [[image-prepull]] for why the queue exists.
 
 ## Joined — confirmed, not assumed
 
