@@ -89,12 +89,16 @@ kubectl -n ldndrc logs &lt;session-pod&gt; -c workspace -f</code></pre></div><h2
 <td><code>kubectl get nodes</code> and <code>K3S_JOIN_URL</code></td>
 </tr>
 <tr>
+<td>Registry empty?</td>
+<td><code>curl -s http://&lt;master-ip&gt;:5000/v2/_catalog</code> — if <code>NAME_UNKNOWN</code>, re-run <code>./scripts/registry-up.sh</code></td>
+</tr>
+<tr>
 <td><span class="term" data-term="host" tabindex="0">Host</span> image stuck <code>pulling</code></td>
 <td>re-run the join script on the laptop — the joined-retry path repairs the mirror</td>
 </tr>
 <tr>
 <td>Master IP drifted</td>
-<td><code>kubectl -n ldndrc delete pod -l app.kubernetes.io/name=ldndrc-control-panel</code></td>
+<td><code>kubectl -n ldndrc delete pod -l app.kubernetes.io/name=ldndrc-control-panel</code> (the panel re-derives its LAN address at startup)</td>
 </tr>
 </tbody></table>
 <h2 id="the-rule">The rule</h2><p>Never debug two layers at once. Confirm the <span class="term" data-term="pod" tabindex="0">pod</span>, then the <span class="term" data-term="service" tabindex="0">service</span>, then the <span class="term" data-term="gateway" tabindex="0">gateway</span>, then the browser — in that order. See <a href="gateway-proxy.html" class="topic-link">The cookie gateway</a> for what each status code means.</p></div>
