@@ -6,6 +6,7 @@ Before the console existed, approving a laptop meant a JWT, a curl command, and 
 - Approves or denies with a reason.
 - Shows the live download counter from the onboarding portal.
 - Distinguishes approved from joined, so a laptop that never connected is visible.
+- Shows each Host's image state — `pulling`, `ready`, or `pull failed` — fed by the pre-pull queue, so "is this laptop warm yet?" is a badge, not a guess.
 
 ## Why it matters
 

@@ -17,11 +17,11 @@ That sounds like a deployment detail. It is really a design constraint that elim
 
 **An enrollment path that works before the network works.** A laptop that has never seen the cluster cannot download an agent from it. The answer is a captive portal served on a separate onboarding access point: [[captive-portal]].
 
-**Local images.** A 10 GB workspace image cannot be pulled from a registry over a workshop uplink. It is built, tagged immutably, exported as a tarball, and imported node by node.
+**Local images.** A 10 GB workspace image cannot be pulled from a registry over a workshop uplink. It is built, tagged immutably, and then — since checkpoint 48 — delivered by the platform itself: a tiny registry on the master, a `docker.io` mirror signpost written during the join, and a pull queue that keeps the Wi-Fi survivable. See [[image-prepull]].
 
 ## The trade-off
 
-You get predictability, zero recurring cost, and data that never leaves the room. You pay in operational sharp edges: IP addresses are manual, image distribution is manual, and the master is a single point of failure with no failover.
+You get predictability, zero recurring cost, and data that never leaves the room. You pay in operational sharp edges: the master's DHCP address can drift (the panel re-derives its own address at startup, but a drift while running still needs a pod restart), and the master is a single point of failure with no failover.
 
 For a classroom that is the right trade. For a product you would sell, it is not — which is why the roadmap keeps [[roadmap]] honest about what is still missing.
 

@@ -61,29 +61,29 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Image, compressed</td>
-<td>~4–5 GB</td>
+<td>Image, compressed (in the LAN registry)</td>
+<td>~2.4 GB</td>
 </tr>
 <tr>
-<td>Image, on disk per <span class="term" data-term="node" tabindex="0">node</span></td>
-<td>~10 GB</td>
+<td>Image, unpacked on every <span class="term" data-term="host" tabindex="0">Host</span></td>
+<td>~10.8 GB</td>
 </tr>
 <tr>
-<td>Free disk required</td>
-<td>~25 GB</td>
+<td>Free disk the join gate requires</td>
+<td>≥25 GB</td>
 </tr>
 <tr>
 <td>Student home <span class="term" data-term="pvc" tabindex="0">PVC</span></td>
 <td><code>5Gi</code></td>
 </tr>
 </tbody></table>
-<p>Multiply by the number of <span class="term" data-term="host" tabindex="0">Hosts</span>. A five-laptop workshop is asking for 50 GB of image storage before a single student has saved a file.</p>
+<p>Multiply the unpacked number by the number of <span class="term" data-term="host" tabindex="0">Hosts</span>. A five-laptop workshop is asking for ~54 GB of image storage before a single student has saved a file — which is why the join gate refuses laptops under 25 GB free.</p>
 <h2 id="what-the-compression-work-bought">What the compression work bought</h2><p>The compression checkpoint recorded what each layer costs and which ones can be squashed or reordered. The result was a smaller image and a documented number, so &quot;it fits on a workshop laptop&quot; became a measurement rather than a hope.</p>
-<h2 id="the-failure-mode">The failure mode</h2><p><code>ImagePullBackOff</code> on a <span class="term" data-term="session" tabindex="0">session</span> <span class="term" data-term="pod" tabindex="0">pod</span> usually means the image is missing on the <span class="term" data-term="node" tabindex="0">node</span> that got scheduled — not that the registry is down. On the demo, re-run <code>k3d image import</code>. On a real cluster, check the local registry and the <span class="term" data-term="node" tabindex="0">node</span>&#39;s disk.</p>
+<h2 id="the-failure-mode">The failure mode</h2><p><code>ImagePullBackOff</code> on a <span class="term" data-term="session" tabindex="0">session</span> <span class="term" data-term="pod" tabindex="0">pod</span> usually means the image is missing on the <span class="term" data-term="node" tabindex="0">node</span> that got scheduled — not that the local registry is down. On a joined <span class="term" data-term="host" tabindex="0">Host</span>, check two things before anything else: the <span class="term" data-term="registry-mirror" tabindex="0">mirror signpost</span> (<code>/etc/rancher/k3s/registries.yaml</code>) and the console badge — a <span class="term" data-term="host" tabindex="0">host</span> that joined but never finished its pre-pull has a badge stuck on <code>pulling</code>. Re-running the join script retries it: see <a href="image-prepull.html" class="topic-link">The image delivers itself</a>.</p>
 <h2 id="check-it-yourself">Check it yourself</h2><div class="code term" data-lang="bash"><span class="lang-tag">bash</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-bash">docker images | grep ldndrc
 <span class="hljs-built_in">df</span> -h /var/lib/rancher</code></pre></div></div>
     <div class="verify"><div class="verify-head"><svg aria-hidden="true"><use href="#i-check"/></svg> Verify</div>
-<div class="code term"><pre><code class="hljs">docker images | grep ldndrc</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/local_dev_docs--checkpoint-31-r6-disk-spec.html">local_dev_docs/checkpoint-31-r6-disk-spec.md</a><a href="../library/local_dev_docs--checkpoint-38-compression-record.html">local_dev_docs/checkpoint-38-compression-record.md</a></div>
+<div class="code term"><pre><code class="hljs">docker images | grep ldndrc</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/local_dev_docs--checkpoint-31-r6-disk-spec.html">local_dev_docs/checkpoint-31-r6-disk-spec.md</a><a href="../library/local_dev_docs--checkpoint-38-compression-record.html">local_dev_docs/checkpoint-38-compression-record.md</a><a href="../library/local_dev_docs--checkpoint-48-lan-image-prepull.html">local_dev_docs/checkpoint-48-lan-image-prepull.md</a></div>
 </div>
 </body>
 </html>

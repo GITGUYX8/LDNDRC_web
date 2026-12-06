@@ -45,7 +45,7 @@
 </svg>
 <div class="page-doc">
   <a class="back" href="../index.html#/">← back to the map</a>
-  <div class="eyebrow" style="margin-bottom:10px">source document · docs/roadmap.md · 11.3 KB</div>
+  <div class="eyebrow" style="margin-bottom:10px">source document · docs/roadmap.md · 11.2 KB</div>
 <h1 class="page-title">LDNDRC Roadmap — What Is Built, What Is Left (Plain-English Tracker)</h1>
 <div class="prose"><blockquote>
 <p>Companion to <code>docs/project-journey-report.md</code> (the friendly front door:
@@ -55,7 +55,9 @@ final-vs-now, mind-map, architecture with brackets, decision graph) and
 <strong>§2 explains each leftover</strong> in build order, in simple words.
 <strong>§3 is the suggested order</strong> with sizes. Mermaid renders on GitHub/GitLab;
 a plain-text fallback follows each diagram.</p>
-<p><strong>Last updated:</strong> 2026-10-13 · <code>main@299702f</code> (R1/R2/R3/R4/R6 shipped, CP01–CP39).</p>
+<p><strong>Last updated:</strong> 2026-11-28 · <code>main@758cfdf</code> + this refresh
+(R1–R6 shipped; login fix, full-disk memory, onboarding portal and
+captive-portal rig all live; CP01–CP44).</p>
 </blockquote>
 <h2 id="1-the-map">1. The Map</h2><h3 id="1a-journey-how-we-got-here-plain-names">1a. Journey (how we got here — plain names)</h3><div class="mermaid-diagram" data-mermaid="flowchart LR
     classDef done fill:#1d5c2e,stroke:#3ecf8e,color:#fff
@@ -68,17 +70,21 @@ a plain-text fallback follows each diagram.</p>
     PROOF[&quot;Proof&lt;br/&gt;(tests + live + glass wall)&quot;]:::done
     WELCOME[&quot;Welcoming&lt;br/&gt;(ask/approve/ticket)&quot;]:::done
     REAL[&quot;Real organizer&lt;br/&gt;(CP20 hari live)&quot;]:::done
-    SAFE[&quot;Safe + memory&lt;br/&gt;(R3 + R2 live)&quot;]:::done
+    SAFE[&quot;Safe + memory&lt;br/&gt;(R3 + R2, then R2-final)&quot;]:::done
     SITE[&quot;Website&lt;br/&gt;(R4 Login..Admin live)&quot;]:::done
     WORLD[&quot;Real world&lt;br/&gt;(R6 10.8GB live)&quot;]:::done
     ONE[&quot;One line&lt;br/&gt;(CP39 merge)&quot;]:::done
-    YOU[&quot;YOU ARE HERE&lt;br/&gt;Oct 2026 main&quot;]:::next
+    FIX[&quot;Login fix + full memory&lt;br/&gt;(CP40 + CP42 live)&quot;]:::done
+    PORTAL[&quot;Onboarding portal&lt;br/&gt;(CP41/43 live + counter)&quot;]:::done
+    YOU[&quot;YOU ARE HERE&lt;br/&gt;Nov 2026 main&quot;]:::next
 
-    FIX[&quot;Login fix + full memory&lt;br/&gt;+ pretty viewer&quot;]:::next
-    R5[&quot;Two-laptop join&lt;br/&gt;(R5)&quot;]:::next
+    GPU[&quot;GPU sharing&lt;br/&gt;(CP45: runtime + plugin live,&lt;br/&gt;sessions get the RTX 4050)&quot;]:::done
+    SIM[&quot;Second-laptop join&lt;br/&gt;simulated on one laptop&quot;]:::next
+    VIEW[&quot;Pretty 3D viewer&lt;br/&gt;(sim frame today)&quot;]:::next
     STURDY[&quot;Sturdy: encryption,&lt;br/&gt;limits, dashboards (R7)&lt;br/&gt;+ Windows + docs&quot;]:::later
 
-    START --&gt; BOX --&gt; DOOR --&gt; PROOF --&gt; WELCOME --&gt; REAL --&gt; SAFE --&gt; SITE --&gt; WORLD --&gt; ONE --&gt; YOU --&gt; FIX --&gt; R5 --&gt; STURDY"><pre><code class="language-mermaid">flowchart LR
+    START --&gt; BOX --&gt; DOOR --&gt; PROOF --&gt; WELCOME --&gt; REAL --&gt; SAFE --&gt; SITE --&gt; WORLD --&gt; ONE --&gt; FIX --&gt; PORTAL --&gt; YOU
+    YOU --&gt; GPU --&gt; SIM --&gt; VIEW --&gt; STURDY"><pre><code class="language-mermaid">flowchart LR
     classDef done fill:#1d5c2e,stroke:#3ecf8e,color:#fff
     classDef next fill:#6b4e12,stroke:#f5b86c,color:#fff
     classDef later fill:#3a3f4b,stroke:#8b93a7,color:#fff
@@ -89,71 +95,80 @@ a plain-text fallback follows each diagram.</p>
     PROOF[&quot;Proof&lt;br/&gt;(tests + live + glass wall)&quot;]:::done
     WELCOME[&quot;Welcoming&lt;br/&gt;(ask/approve/ticket)&quot;]:::done
     REAL[&quot;Real organizer&lt;br/&gt;(CP20 hari live)&quot;]:::done
-    SAFE[&quot;Safe + memory&lt;br/&gt;(R3 + R2 live)&quot;]:::done
+    SAFE[&quot;Safe + memory&lt;br/&gt;(R3 + R2, then R2-final)&quot;]:::done
     SITE[&quot;Website&lt;br/&gt;(R4 Login..Admin live)&quot;]:::done
     WORLD[&quot;Real world&lt;br/&gt;(R6 10.8GB live)&quot;]:::done
     ONE[&quot;One line&lt;br/&gt;(CP39 merge)&quot;]:::done
-    YOU[&quot;YOU ARE HERE&lt;br/&gt;Oct 2026 main&quot;]:::next
+    FIX[&quot;Login fix + full memory&lt;br/&gt;(CP40 + CP42 live)&quot;]:::done
+    PORTAL[&quot;Onboarding portal&lt;br/&gt;(CP41/43 live + counter)&quot;]:::done
+    YOU[&quot;YOU ARE HERE&lt;br/&gt;Nov 2026 main&quot;]:::next
 
-    FIX[&quot;Login fix + full memory&lt;br/&gt;+ pretty viewer&quot;]:::next
-    R5[&quot;Two-laptop join&lt;br/&gt;(R5)&quot;]:::next
+    GPU[&quot;GPU sharing&lt;br/&gt;(CP45: runtime + plugin live,&lt;br/&gt;sessions get the RTX 4050)&quot;]:::done
+    SIM[&quot;Second-laptop join&lt;br/&gt;simulated on one laptop&quot;]:::next
+    VIEW[&quot;Pretty 3D viewer&lt;br/&gt;(sim frame today)&quot;]:::next
     STURDY[&quot;Sturdy: encryption,&lt;br/&gt;limits, dashboards (R7)&lt;br/&gt;+ Windows + docs&quot;]:::later
 
-    START --&gt; BOX --&gt; DOOR --&gt; PROOF --&gt; WELCOME --&gt; REAL --&gt; SAFE --&gt; SITE --&gt; WORLD --&gt; ONE --&gt; YOU --&gt; FIX --&gt; R5 --&gt; STURDY</code></pre></div><div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">ASCII fallback:
+    START --&gt; BOX --&gt; DOOR --&gt; PROOF --&gt; WELCOME --&gt; REAL --&gt; SAFE --&gt; SITE --&gt; WORLD --&gt; ONE --&gt; FIX --&gt; PORTAL --&gt; YOU
+    YOU --&gt; GPU --&gt; SIM --&gt; VIEW --&gt; STURDY</code></pre></div><div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">ASCII fallback:
 
 idea → one-box-per-student → doors → proof → welcoming → real organizer
-  → safe+memory → website → real world → one line =&gt; YOU ARE HERE
-  =&gt; login fix + full memory + viewer =&gt; two-laptop join =&gt; sturdy + Windows + docs.</code></pre></div><h3 id="1b-system-what-works-vs-what-is-missing-same-brackets-as-the-journey-doc">1b. System (what works vs what is missing — same brackets as the journey doc)</h3><div class="mermaid-diagram" data-mermaid="flowchart TB
+  → safe+memory → website → real world → one line → login fix + full memory
+  → onboarding portal =&gt; YOU ARE HERE
+  =&gt; GPU sharing (done CP45) =&gt; simulated second-laptop join =&gt; pretty viewer =&gt; sturdy.</code></pre></div><h3 id="1b-system-what-works-vs-what-is-missing-same-brackets-as-the-journey-doc">1b. System (what works vs what is missing — same brackets as the journey doc)</h3><div class="mermaid-diagram" data-mermaid="flowchart TB
     classDef done fill:#1d5c2e,stroke:#3ecf8e,color:#fff
     classDef missing fill:#6b4e12,stroke:#f5b86c,color:#fff
 
     Browser([&quot;Your browser + website&lt;br/&gt;(Login/Launch/Workspace/Admin)&lt;br/&gt;✅ Live&quot;]):::done
     Door[&quot;Front door Traefik (:80/:443)&lt;br/&gt;(reads the address, forwards)&lt;br/&gt;✅ Live&quot;]:::done
     Desk[&quot;Reception desk (Go)&lt;br/&gt;(login + boxes + guard)&lt;br/&gt;✅ Live&quot;]:::done
-    Notebook[&quot;Notebook sessions.json&lt;br/&gt;(remembers boxes, small restarts safe)&lt;br/&gt;✅ Live&quot;]:::done
-    Disk[&quot;Full memory on disk&lt;br/&gt;(big redeploys safe)&lt;br/&gt;🔴 R2-final&quot;]:::missing
+    Notebook[&quot;Notebook sessions.json&lt;br/&gt;(remembers boxes)&lt;br/&gt;✅ Live&quot;]:::done
+    Disk[&quot;Full memory on a PVC&lt;br/&gt;(pod redeploys + reboots safe)&lt;br/&gt;✅ Live CP42&quot;]:::done
+    Portal[&quot;Onboarding portal&lt;br/&gt;(/portal + download counter)&lt;br/&gt;✅ Live CP41/43&quot;]:::done
     Org[&quot;Organizer hari :6443&lt;br/&gt;(decides what runs where)&lt;br/&gt;✅ Live&quot;]:::done
     World[&quot;Robot world 10.8GB&lt;br/&gt;(editor 200 + desktop 200 + sim data)&lt;br/&gt;✅ Live&quot;]:::done
     Viewer[&quot;Pretty 3D viewer&lt;br/&gt;(🔴 next, data frame today)&quot;]:::missing
-    LoginFix[&quot;Login small fix&lt;br/&gt;(🔴 next)&quot;]:::missing
-    Join[&quot;Second laptop installs&lt;br/&gt;(🔴 needs two laptops)&quot;]:::missing
+    GPU[&quot;GPU sharing&lt;br/&gt;(✅ Live CP45: sessions get the GPU)&quot;]:::done
+    Join[&quot;Second laptop installs&lt;br/&gt;(🔴 simulate on this laptop first)&quot;]:::missing
     Glass[&quot;Glass wall Headlamp&lt;br/&gt;✅ Live&quot;]:::done
 
     Browser --&gt; Door --&gt; Desk
     Desk --&gt; Notebook
-    Desk -.-&gt; Disk
+    Desk --&gt; Disk
+    Desk --&gt; Portal
     Desk --&gt; Org --&gt; World
     World -.-&gt; Viewer
+    World -.-&gt; GPU
     Browser --&gt; Glass
-    Desk -.-&gt; Join
-    Desk -.-&gt; LoginFix"><pre><code class="language-mermaid">flowchart TB
+    Desk -.-&gt; Join"><pre><code class="language-mermaid">flowchart TB
     classDef done fill:#1d5c2e,stroke:#3ecf8e,color:#fff
     classDef missing fill:#6b4e12,stroke:#f5b86c,color:#fff
 
     Browser([&quot;Your browser + website&lt;br/&gt;(Login/Launch/Workspace/Admin)&lt;br/&gt;✅ Live&quot;]):::done
     Door[&quot;Front door Traefik (:80/:443)&lt;br/&gt;(reads the address, forwards)&lt;br/&gt;✅ Live&quot;]:::done
     Desk[&quot;Reception desk (Go)&lt;br/&gt;(login + boxes + guard)&lt;br/&gt;✅ Live&quot;]:::done
-    Notebook[&quot;Notebook sessions.json&lt;br/&gt;(remembers boxes, small restarts safe)&lt;br/&gt;✅ Live&quot;]:::done
-    Disk[&quot;Full memory on disk&lt;br/&gt;(big redeploys safe)&lt;br/&gt;🔴 R2-final&quot;]:::missing
+    Notebook[&quot;Notebook sessions.json&lt;br/&gt;(remembers boxes)&lt;br/&gt;✅ Live&quot;]:::done
+    Disk[&quot;Full memory on a PVC&lt;br/&gt;(pod redeploys + reboots safe)&lt;br/&gt;✅ Live CP42&quot;]:::done
+    Portal[&quot;Onboarding portal&lt;br/&gt;(/portal + download counter)&lt;br/&gt;✅ Live CP41/43&quot;]:::done
     Org[&quot;Organizer hari :6443&lt;br/&gt;(decides what runs where)&lt;br/&gt;✅ Live&quot;]:::done
     World[&quot;Robot world 10.8GB&lt;br/&gt;(editor 200 + desktop 200 + sim data)&lt;br/&gt;✅ Live&quot;]:::done
     Viewer[&quot;Pretty 3D viewer&lt;br/&gt;(🔴 next, data frame today)&quot;]:::missing
-    LoginFix[&quot;Login small fix&lt;br/&gt;(🔴 next)&quot;]:::missing
-    Join[&quot;Second laptop installs&lt;br/&gt;(🔴 needs two laptops)&quot;]:::missing
+    GPU[&quot;GPU sharing&lt;br/&gt;(✅ Live CP45: sessions get the GPU)&quot;]:::done
+    Join[&quot;Second laptop installs&lt;br/&gt;(🔴 simulate on this laptop first)&quot;]:::missing
     Glass[&quot;Glass wall Headlamp&lt;br/&gt;✅ Live&quot;]:::done
 
     Browser --&gt; Door --&gt; Desk
     Desk --&gt; Notebook
-    Desk -.-&gt; Disk
+    Desk --&gt; Disk
+    Desk --&gt; Portal
     Desk --&gt; Org --&gt; World
     World -.-&gt; Viewer
+    World -.-&gt; GPU
     Browser --&gt; Glass
-    Desk -.-&gt; Join
-    Desk -.-&gt; LoginFix</code></pre></div><div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">ASCII fallback:
+    Desk -.-&gt; Join</code></pre></div><div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">ASCII fallback:
 
-browser --&gt; front door --&gt; desk --&gt; notebook (small restarts safe).
+browser --&gt; front door --&gt; desk --&gt; notebook + PVC memory + portal (all live).
 desk --&gt; organizer --&gt; robot world (editor + desktop + sim data live).
-Left: full disk memory, pretty viewer, login fix, second-laptop install.
+Left: simulated second-laptop join, pretty viewer.
 Glass wall (Headlamp) live. Old paths removed (R1 done).</code></pre></div><table>
 <thead>
 <tr>
@@ -175,27 +190,26 @@ Glass wall (Headlamp) live. Old paths removed (R1 done).</code></pre></div><tabl
 </tr>
 </tbody></table>
 <h2 id="2-what-is-left-in-build-order-simple-words-with-done-looks-like">2. What Is Left, In Build Order (simple words, with &quot;done looks like&quot;)</h2><h3 id="r1-old-hallways-removed-done-checkpoint-13">R1 — Old hallways removed (done, checkpoint-13)</h3><p>Long ago the website used shared hallways (<code>/code</code>, <code>/sim</code>, <code>/stream</code>) into one shared room. We replaced them with named doors (<code>editor.</code>, <code>desktop.</code>, <code>gazebo.</code>) into private boxes and demolished the old hallways. Proof: only the desk&#39;s front door exists today; old <code>/code</code> answers <code>404</code> (not found, correct).</p>
-<h3 id="r2-memory-shipped-small-full-version-left">R2 — Memory (shipped small, full version left)</h3><p><strong>What it is:</strong> the desk&#39;s notebook. Every time a box is created or stopped, the desk writes it in <code>sessions.json</code> (a small file). On restart it re-reads: box still running → keep (adopt); box gone → mark <code>stopped</code> (never pretend it still runs).</p>
-<p><strong>Shipped (CP21):</strong> small restarts lose nothing — proven by killing the container and seeing the same box ID come back, ready on first visit, editor OK first try.</p>
-<p><strong>Left (R2-final):</strong> big redeploys (whole copy replaced) still lose track because the notebook lives on a temporary shelf (emptyDir: wiped when the whole copy is replaced). Move notebook + laptop-approvals to a real disk (<span class="term" data-term="pvc" tabindex="0">PVC</span>: a disk <span class="term" data-term="kubernetes" tabindex="0">Kubernetes</span> keeps, or a small database), and let desk updates replace the old copy gracefully (<code>maxUnavailable: 1</code>: always keep one desk answering). Done looks like: replace the whole desk, zero lost boxes.</p>
-<p>Size: half a day (disk) to days (database).</p>
-<h3 id="r3-click-safety-shipped-one-small-fix-left">R3 — Click safety (shipped, one small fix left)</h3><p><strong>What it is:</strong> proof each change-click came from our own website. Login hands the website a secret stamp (<span class="term" data-term="csrf" tabindex="0">CSRF</span> token: HMAC stamp = a fingerprint made with our secret key). Every create/stop/approve must show it or get <code>403</code> (blocked). Reads (looking at pages) need no stamp. The ask-to-join door stays open by design (strangers must knock) but is speed-limited.</p>
-<p><strong>Shipped (CP21):</strong> stamps checked live — no stamp → blocked, wrong stamp → blocked, correct stamp → through; editor still loads.</p>
-<p><strong>Left (the arrival from the CP39 merge):</strong> the login door itself wrongly demands a stamp, so a returning visitor with an old <span class="term" data-term="cookie" tabindex="0">cookie</span> gets blocked (<code>403</code>) instead of logged in. Fix: skip the stamp check on <code>/api/auth/login</code> + test + rebuild + delete-old-first rollout (delete the old desk copy first — door <code>:8082</code> fits only one) + live proof. Tidy the stale &quot;Selkies deferred&quot; comment in the same change.</p>
-<p>Size: less than half a day.</p>
-<h3 id="r4-student-website-done-pretty-viewer-left">R4 — Student website (done, pretty viewer left)</h3><p><strong>What it is:</strong> the classroom site, built into the desk program (served from inside the Go file via <code>embed.FS</code>: the website files travel inside the desk binary; <code>web/dist/</code> build output is re-created, never committed). Pages: Login (enter) → Launch (big button + waiting stepper that asks &quot;ready yet?&quot; every 2 seconds, Cancel = delete) → Workspace (Code / Sim / Split side-by-side, both frames stay loaded so no reconnects, divider remembers its spot) → Desktop (full-screen button) → Admin (teacher cards).</p>
-<p><strong>Shipped (CP22–CP26):</strong> all pages live on the real organizer — login gives token + stamp + wristband <span class="term" data-term="cookie" tabindex="0">cookie</span>; Launch goes waiting → ready (~3rd check); editor and desktop pictures load; Admin shows people/<span class="term" data-term="session" tabindex="0">session</span>/laptop cards and approve/deny works on real rows.</p>
-<p><strong>Left (viewer slice):</strong> the Sim frame shows raw data today (bridge answers <code>404-with-data</code>: pipe alive, no pretty page). Put the <code>sim-web-app/</code> 3D viewer (<span class="term" data-term="gzweb" tabindex="0">gzweb</span>: Three.js WebGL = 3D pictures drawn by the browser) into the page; smoke-test the <code>world</code>/<code>house</code> robots. Optional later: a see-everyone Admin feed, teacher-only glass-wall lock.</p>
-<p>Size: half a day (viewer); the rest is done.</p>
-<h3 id="r5-welcoming-laptops-ask-approve-live-full-install-needs-two-laptops">R5 — Welcoming laptops (ask/approve live, full install needs two laptops)</h3><p><strong>What it is:</strong> zero-fuss joining. New laptop runs the pocket tool (<code>ldndrc-join</code>: small program, friendly text screens built with Bubble Tea): it measures muscles (CPU/RAM/GPU/disk — 25GB free required because the world picture is 10.8GB + first disk 5GB + room to breathe), finds the organizer (Wi-Fi shout = <span class="term" data-term="mdns" tabindex="0">mDNS</span>, or typed address <code>MASTER_IP</code> which is never guessed), asks to join (register: fingerprint + name), waits (poll: &quot;approved yet?&quot; every 5s), gets a 15-minute ticket once, installs the agent software (needs sudo password, never silent).</p>
-<p><strong>Shipped:</strong> ask/approve/ticket/lookup pages live (also as Admin cards); Wi-Fi shout live on the organizer; pocket tool builds for 3 systems; register→approve→ticket proven over real Wi-Fi and on the real organizer; disk math documented; rehearsal fixes merged (<code>4eeffea</code>).</p>
-<p><strong>Left:</strong> the paired run with two physical laptops: <code>acceptance-second-laptop.sh</code> end to end (register → approve → ticket → real agent install → organizer marks it joined → a box actually runs on the new laptop), the &quot;no&quot; path (deny), and hearing the Wi-Fi shout from the <span class="term" data-term="guest" tabindex="0">guest</span> (<code>avahi-browse</code>). Old bash script stays until the pocket tool proves itself on real hardware.</p>
-<p>Size: days; blocked on a second physical machine.</p>
-<h3 id="r6-real-robot-world-done-share-faster-follow-ups-left">R6 — Real robot world (done, share-faster follow-ups left)</h3><p><strong>What it is:</strong> the sealed-box picture. Base (8.25GB: Ubuntu + robot brain Jazzy + physics Harmonic + TurtleBot3) → world (code editor + 3D data pipe + desktop, <code>WITH_SELKIES</code> switch) → Selkies 2.0 (pure-Python screen sharing, sound off by nature) → pre-packed 3D models (Ground Plane + Sun, 64KB, so robots move with no internet) → frozen version tags (<code>:jazzy-harmonic-&lt;sha&gt;</code>, never <code>:latest</code>: always the exact tested picture).</p>
-<p><strong>Shipped (CP27–CP38):</strong> boots as student 1000, editor OK, desktop picture OK, sim pipe alive, TurtleBot3 <code>empty</code> world at full speed on plain CPU, zero download errors live. Packing math recorded: 2.4GB to send (≈25s wired, 1–4 min Wi-Fi, +1–3 min unpack ≈ 5–10 min per new laptop once, then kept), 10.8GB pinned per laptop.</p>
-<p><strong>Left (parallel, optional):</strong> a local picture shelf (registry mirror on the organizer — worth it at <del>5 laptops), wake-up pre-load during join, optional slimming (</del>1–1.5GB candidates measured, product parts stay), GPU sharing on real NVIDIA hardware (<code>SESSION_GPU_LIMIT=1</code> + device plugin). zstd/stargz/light-picture parked with reasons.</p>
-<p>Size: done; each follow-up about half a day.</p>
-<h3 id="r7-p5-p6-sturdy-windows-tidy-docs-the-last-track">R7 + P5/P6 — Sturdy + Windows + tidy docs (the last track)</h3><p>Encrypted traffic (<span class="term" data-term="tls" tabindex="0">TLS</span>: scramble so Wi-Fi snoopers can&#39;t read), per-box walls (<span class="term" data-term="networkpolicy" tabindex="0">NetworkPolicy</span>: boxes can&#39;t snoop each other), per-student limits (quotas), watch screens (Prometheus/Grafana: graphs), log collection. Plus: prove a Windows/WSL2 laptop joins, retire <code>join-cluster.sh</code>, refresh <code>plan.md</code>. Each piece ships alone; start with encryption + limits when leaving the trusted-classroom stage.</p>
+<h3 id="r2-memory-done-shipped-cp21-completed-cp42">R2 — Memory (<strong>done</strong>, shipped CP21, completed CP42)</h3><p><strong>What it is:</strong> the desk&#39;s notebook. Every time a box is created or stopped, the desk writes it in <code>sessions.json</code>. On restart it re-reads: box still running → keep (adopt); box gone → mark <code>stopped</code> (never pretend it still runs).</p>
+<p><strong>Now complete:</strong> the notebook and laptop approvals live on a <strong><span class="term" data-term="pvc" tabindex="0">PVC</span></strong> (<code>ldndrc-control-panel-data</code>, 1Gi, <code>local-path</code>), so <strong><span class="term" data-term="pod" tabindex="0">pod</span> redeploys lose nothing</strong>. Proven twice: deleting the panel <span class="term" data-term="pod" tabindex="0">pod</span> mid-<span class="term" data-term="session" tabindex="0">session</span> (boot log <code>reconcile: 1 adopted</code>, <span class="term" data-term="session" tabindex="0">session</span> still listed) and a <strong>full laptop reboot</strong> (same adopt line, <span class="term" data-term="session" tabindex="0">session</span> restored). Rollouts use <code>maxSurge: 0 / maxUnavailable: 1</code> (delete-old-first, because the hostNetwork desk fits only one on <code>:8082</code>).</p>
+<p>Known cost: swapping the old emptyDir away dropped the rehearsal <code>nodes.json</code>; laptops re-join via the TUI.</p>
+<h3 id="r3-click-safety-done-incl-login-fix-cp40">R3 — Click safety (<strong>done</strong>, incl. login fix CP40)</h3><p><strong>What it is:</strong> proof each change-click came from our own website. Login hands the website a secret stamp (<span class="term" data-term="csrf" tabindex="0">CSRF</span> token). Every create/stop/approve must show it or get <code>403</code>. Reads need no stamp.</p>
+<p><strong>Now complete:</strong> the login door no longer demands a stamp it hasn&#39;t issued yet — stale-<span class="term" data-term="cookie" tabindex="0">cookie</span> re-login returns <code>200</code> (was <code>403</code> lockout). Live matrix: stale-<span class="term" data-term="cookie" tabindex="0">cookie</span> login 200; <span class="term" data-term="cookie" tabindex="0">cookie</span> POST without header 403; no-<span class="term" data-term="cookie" tabindex="0">cookie</span> Bearer request 202; valid <span class="term" data-term="cookie" tabindex="0">cookie</span> + wrong header 403.</p>
+<h3 id="r4-student-website-done-pretty-viewer-left">R4 — Student website (<strong>done</strong>, pretty viewer left)</h3><p><strong>What it is:</strong> the classroom site, built into the desk program (<code>embed.FS</code>). Pages: Login → Launch (stepper polls every 2s, Cancel = delete) → Workspace (Code / Sim / Split, both frames stay loaded) → Desktop (full-screen) → Admin (teacher cards).</p>
+<p><strong>Left (viewer slice):</strong> the Sim frame shows raw data today (bridge answers <code>404-with-data</code>: pipe alive, no pretty page). Put the <code>sim-web-app/</code> 3D viewer (<span class="term" data-term="gzweb" tabindex="0">gzweb</span>: Three.js WebGL) into the page; smoke-test the <code>world</code>/<code>house</code> robots. Size: half a day.</p>
+<h3 id="r5-welcoming-laptops-ask-approve-ticket-portal-live-install-proof-left">R5 — Welcoming laptops (<strong>ask/approve/ticket/portal live</strong>, install proof left)</h3><p><strong>What it is:</strong> zero-fuss joining. New laptop runs the pocket tool (<code>ldndrc-join</code>): it measures muscles (CPU/RAM/GPU/disk — 25GB free required), finds the organizer (<span class="term" data-term="mdns" tabindex="0">mDNS</span> shout, or typed <code>MASTER_IP</code>), asks to join, waits for approval, gets a 15-minute ticket, installs the agent (needs sudo, never silent). A <strong>pre-approval onboarding portal</strong> (<code>/portal</code>, CP41/43) serves the enrollment scripts and counts real downloads (requests vs served, unique devices) — proven live on a real laptop, and the captive-portal AP rig is promoted to <code>tools/captive-portal</code>.</p>
+<p><strong>Left:</strong> a real second-machine install proof. <strong>Blocker replaced by simulation:</strong> run a <span class="term" data-term="k3s" tabindex="0">k3s</span> agent inside a privileged <span class="term" data-term="docker" tabindex="0">Docker</span> container on this laptop — it gets its own filesystem, <span class="term" data-term="containerd" tabindex="0">containerd</span> and <span class="term" data-term="node" tabindex="0">node</span> identity, runs the real join flow (typed <code>MASTER_IP</code> because NAT hides <span class="term" data-term="mdns" tabindex="0">mDNS</span>), gets approved, joins as <code>role=host</code>, and runs a <span class="term" data-term="session" tabindex="0">session</span> <span class="term" data-term="pod" tabindex="0">pod</span>. Design + resource math: <code>docs/simulation-second-laptop.md</code>. Then encore with two physical laptops, the deny path, and avahi-browse from a <span class="term" data-term="guest" tabindex="0">guest</span>.</p>
+<h3 id="r6-real-robot-world-done-gpu-share-faster-follow-ups-left">R6 — Real robot world (<strong>done</strong>, GPU + share-faster follow-ups left)</h3><p><strong>What it is:</strong> the sealed-box picture. Base (8.25GB: Ubuntu + <span class="term" data-term="ros2" tabindex="0">ROS 2</span> Jazzy + <span class="term" data-term="gazebo" tabindex="0">Gazebo</span> Harmonic + TurtleBot3) → world (<span class="term" data-term="code-server" tabindex="0">code-server</span> + sim bridge + Selkies 2.0) → pre-packed Fuel models (<code>Ground Plane</code>, <code>Sun</code>) → frozen tags (<code>:jazzy-harmonic-&lt;sha&gt;</code>, never <code>:latest</code>).</p>
+<p><strong>Shipped (CP27–CP38):</strong> boots as student 1000, editor OK, desktop OK, sim pipe alive, TurtleBot3 <code>empty</code> at full speed on CPU, zero Fuel errors.</p>
+<p><strong>Done — GPU sharing (CP45):</strong> the laptop&#39;s <strong>RTX 4050 Max-Q</strong> is now shared by every <span class="term" data-term="session" tabindex="0">session</span>. <span class="term" data-term="k3s" tabindex="0">k3s</span> <span class="term" data-term="containerd" tabindex="0">containerd</span> 2.x uses the NVIDIA runtime as its default (drop-in <code>config-v3.toml.d/99-nvidia.toml</code>), the <span class="term" data-term="device-plugin" tabindex="0">device plugin</span> advertises <code>nvidia.com/gpu: 1</code>, and <code>SESSION_GPU_LIMIT=1</code> makes each <span class="term" data-term="session" tabindex="0">session</span> request the GPU. Proven inside a panel-launched <span class="term" data-term="session" tabindex="0">session</span>: <code>nvidia-smi</code> reports <em>NVIDIA GeForce RTX 4050 Laptop GPU, 615.78.08, 6141 MiB</em>. Gotcha recorded: <span class="term" data-term="containerd" tabindex="0">containerd</span> 1.x-style <code>io.containerd.grpc.v1.cri</code> sections are silently ignored on <span class="term" data-term="containerd" tabindex="0">containerd</span> 2.x.</p>
+<p><strong>Left (parallel, optional):</strong> local <span class="term" data-term="registry-mirror" tabindex="0">registry mirror</span> (worth it at <del>5 laptops), wake-up pre-load during join, optional image slimming (</del>1–1.5GB candidates measured). zstd/stargz parked with reasons.</p>
+<h3 id="r7-p5-p6-sturdy-windows-tidy-docs-the-last-track">R7 + P5/P6 — Sturdy + Windows + tidy docs (the last track)</h3><p>Encrypted traffic (<span class="term" data-term="tls" tabindex="0">TLS</span>), per-box walls (<span class="term" data-term="networkpolicy" tabindex="0">NetworkPolicy</span>), per-student limits (quotas), watch screens (Prometheus/Grafana), log collection. Plus: prove a Windows/WSL2 laptop joins, retire <code>join-cluster.sh</code>, refresh <code>plan.md</code>. Start with encryption + limits when leaving the trusted-classroom stage.</p>
+<h3 id="operations-small-do-anytime">Operations (small, do anytime)</h3><ul>
+<li><code>sudo systemctl enable k3s</code> — the <span class="term" data-term="service" tabindex="0">service</span> is still <strong>disabled</strong>, so every reboot leaves the whole platform dark until someone starts it by hand (this caused a 3-week &quot;everything down&quot; scare).</li>
+<li><strong>DHCP reservation</strong> for this laptop&#39;s MAC in the router — the LAN IP has drifted <code>.37 → .65 → .42</code>; <span class="term" data-term="host" tabindex="0">hosts</span> entries and <code>K3S_JOIN_URL</code> chase it each time.</li>
+<li>Cleanup: one <code>svccheck</code> Completed <span class="term" data-term="pod" tabindex="0">pod</span> + six orphan <span class="term" data-term="session" tabindex="0">session</span> <span class="term" data-term="pod" tabindex="0">pods</span>/<span class="term" data-term="pvc" tabindex="0">PVCs</span> not tracked by the panel (pre-R2 leftovers, ~30Gi of disks).</li>
+<li>Small bug: <span class="term" data-term="session" tabindex="0">session</span> status can stay <code>provisioning</code> in the API while the <span class="term" data-term="pod" tabindex="0">pod</span> is <code>1/1 Ready</code> (the UI stepper advance is what flips it).</li>
+</ul>
 <h2 id="3-suggested-order">3. Suggested Order</h2><table>
 <thead>
 <tr>
@@ -213,48 +227,60 @@ Glass wall (Headlamp) live. Old paths removed (R1 done).</code></pre></div><tabl
 </tr>
 <tr>
 <td>2</td>
-<td><del>R3 click safety</del> shipped + <strong>login small fix</strong></td>
-<td>Unblocks returning logins</td>
-<td>&lt; 0.5 day</td>
+<td><del>R3 login fix</del> done (CP40)</td>
+<td>Returning logins work</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>3</td>
-<td><del>R2 notebook</del> shipped + <strong>full disk memory + graceful updates</strong></td>
-<td>Ends lost-box incidents for good</td>
-<td>0.5–2 days</td>
+<td><del>R2 full disk memory</del> done (CP42)</td>
+<td>Lost-box incidents ended</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>4</td>
-<td><del>R4 website</del> done + <strong>pretty 3D viewer</strong></td>
+<td><del>Onboarding portal</del> done (CP41/43)</td>
+<td>Enrollment + counter live</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td><del>GPU sharing</del> done (CP45)</td>
+<td><span class="term" data-term="session" tabindex="0">Sessions</span> get the RTX 4050</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Simulated second-laptop join</strong> (<code>docs/simulation-second-laptop.md</code>)</td>
+<td>Proves R5 without a second machine</td>
+<td>1–2 days</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Pretty 3D viewer (R4 leftover)</td>
 <td>Last website slice</td>
 <td>0.5 day</td>
 </tr>
 <tr>
-<td>5</td>
-<td><del>R6 real world</del> done (+ share-faster follow-ups in parallel)</td>
-<td>Only extras left</td>
+<td>8</td>
+<td>R6 share-faster follow-ups (<span class="term" data-term="registry-mirror" tabindex="0">registry mirror</span>, pre-load, slimming)</td>
+<td>Parallel, optional</td>
 <td>0.5 day each</td>
 </tr>
 <tr>
-<td>6</td>
-<td>R5 two-laptop join</td>
-<td>Needs a second physical laptop</td>
+<td>9</td>
+<td>Two physical laptops (R5 encore) + Windows/WSL2</td>
+<td>Needs real hardware</td>
 <td>days</td>
 </tr>
 <tr>
-<td>7</td>
-<td>R7 sturdy (encryption first)</td>
+<td>10</td>
+<td>R7 sturdy (encryption first) + ops hardening</td>
 <td>As real classes approach</td>
 <td>ongoing</td>
 </tr>
-<tr>
-<td>8</td>
-<td>P5 Windows + P6 docs sunset</td>
-<td>Retire old script, refresh plan</td>
-<td>days</td>
-</tr>
 </tbody></table>
-<p>How to contribute: take the top unfinished row → read its checkpoints in <code>local_dev_docs/</code> newest-first → build → prove with the listed &quot;done looks like&quot; → write <code>checkpoint-NN-*.md</code> in CP style → move YOU ARE HERE. Desk updates on the organizer: delete the old copy first (hostNetwork door <code>:8082</code> fits one).</p>
+<p>How to contribute: take the top unfinished row → read its checkpoints in <code>local_dev_docs/</code> newest-first → build → prove with the listed &quot;done looks like&quot; → write <code>checkpoint-NN-*.md</code> in CP style → move YOU ARE HERE. Desk updates on the organizer: delete the old copy first (hostNetwork door <code>:8082</code> fits one; <code>maxSurge: 0</code> now enforces this).</p>
 </div>
 </div>
 </body>

@@ -4,12 +4,12 @@ The workspace image is roughly 10 GB. That is not a build problem — it is a pl
 
 | Item | Budget |
 |---|---|
-| Image, compressed | ~4–5 GB |
-| Image, on disk per node | ~10 GB |
-| Free disk required | ~25 GB |
+| Image, compressed (in the LAN registry) | ~2.4 GB |
+| Image, unpacked on every Host | ~10.8 GB |
+| Free disk the join gate requires | ≥25 GB |
 | Student home PVC | `5Gi` |
 
-Multiply by the number of Hosts. A five-laptop workshop is asking for 50 GB of image storage before a single student has saved a file.
+Multiply the unpacked number by the number of Hosts. A five-laptop workshop is asking for ~54 GB of image storage before a single student has saved a file — which is why the join gate refuses laptops under 25 GB free.
 
 ## What the compression work bought
 
@@ -17,7 +17,7 @@ The compression checkpoint recorded what each layer costs and which ones can be 
 
 ## The failure mode
 
-`ImagePullBackOff` on a session pod usually means the image is missing on the node that got scheduled — not that the registry is down. On the demo, re-run `k3d image import`. On a real cluster, check the local registry and the node's disk.
+`ImagePullBackOff` on a session pod usually means the image is missing on the node that got scheduled — not that the local registry is down. On a joined Host, check two things before anything else: the mirror signpost (`/etc/rancher/k3s/registries.yaml`) and the console badge — a host that joined but never finished its pre-pull has a badge stuck on `pulling`. Re-running the join script retries it: see [[image-prepull]].
 
 ## Check it yourself
 

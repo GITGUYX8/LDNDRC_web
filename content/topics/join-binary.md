@@ -32,7 +32,7 @@ The binary ships from GitHub Releases, built by [[release-pipeline]]. Five flavo
 
 ## Current status
 
-The TUI spec is a **proposal**. The working path today is still `join-cluster.sh` plus the captive portal in [[captive-portal]]. The binary's engine, dashboard, and plain mode exist and are tested; the richer screens described in the spec are the designed-but-not-shipped part. The map marks this topic `partial` for exactly that reason.
+The TUI spec is a **proposal**. The working path today is still the portal-served join script plus the captive portal in [[captive-portal]] — and since checkpoint 48 that script does more than install an agent: it writes the registry mirror signpost and queues the big image pull (see [[image-prepull]]). The binary's engine, dashboard, and plain mode exist and are tested; the richer screens described in the spec are the designed-but-not-shipped part. The map marks this topic `partial` for exactly that reason.
 
 ## Check it yourself
 

@@ -64,7 +64,9 @@ curl -O http://&lt;master-ip&gt;:8082/portal/joining-cluster.ps1</code></pre></d
 <li>The script polls until approved, then tries to switch Wi-Fi to the cluster network.</li>
 <li>If the switch fails, it prints manual instructions rather than pretending.</li>
 <li>Approved <span class="term" data-term="host" tabindex="0">Hosts</span> are offered the <span class="term" data-term="k3s" tabindex="0">K3s</span> agent install.</li>
+<li>Approved <span class="term" data-term="host" tabindex="0">Hosts</span> then queue for the big one: the ~10.8 GB <span class="term" data-term="workspace-image" tabindex="0">workspace image</span> pulls from the master&#39;s local registry — silently, paced two laptops at a time, with a heartbeat instead of a progress bar. See <a href="image-prepull.html" class="topic-link">The image delivers itself</a>.</li>
 </ol>
+<p>A laptop whose terminal died mid-join just re-runs the script. Join tickets are kept and re-served for 15 minutes, so a re-run never needs a second approval — and the joined-retry path repairs the <span class="term" data-term="registry-mirror" tabindex="0">registry mirror</span> and retries a missing image on a laptop that joined but never finished pulling.</p>
 <h2 id="the-download-counter">The download counter</h2><p>The portal shows a live count of <strong>served</strong> downloads. The semantics are deliberately narrow:</p>
 <ul>
 <li>a request that is served counts</li>
@@ -79,7 +81,7 @@ curl -O http://&lt;master-ip&gt;:8082/portal/joining-cluster.ps1</code></pre></d
 ./test-captive-trap.sh
 curl -s http://&lt;master-ip&gt;:8082/api/downloads/count</code></pre></div></div>
     <div class="verify"><div class="verify-head"><svg aria-hidden="true"><use href="#i-check"/></svg> Verify</div>
-<div class="code term"><pre><code class="hljs">curl -s http://&lt;master-ip&gt;:8082/api/downloads/count</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/docs--lan-onboarding-portal.html">docs/lan-onboarding-portal.md</a><a href="../library/local_dev_docs--checkpoint-41-lan-onboarding-portal.html">local_dev_docs/checkpoint-41-lan-onboarding-portal.md</a><a href="../library/local_dev_docs--checkpoint-43-captive-portal-live.html">local_dev_docs/checkpoint-43-captive-portal-live.md</a></div>
+<div class="code term"><pre><code class="hljs">curl -s http://&lt;master-ip&gt;:8082/api/downloads/count</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/docs--lan-onboarding-portal.html">docs/lan-onboarding-portal.md</a><a href="../library/local_dev_docs--checkpoint-41-lan-onboarding-portal.html">local_dev_docs/checkpoint-41-lan-onboarding-portal.md</a><a href="../library/local_dev_docs--checkpoint-43-captive-portal-live.html">local_dev_docs/checkpoint-43-captive-portal-live.md</a><a href="../library/local_dev_docs--checkpoint-48-lan-image-prepull.html">local_dev_docs/checkpoint-48-lan-image-prepull.md</a></div>
 </div>
 </body>
 </html>

@@ -19,6 +19,9 @@ curl -O http://<master-ip>:8082/portal/joining-cluster.ps1
 3. The script polls until approved, then tries to switch Wi-Fi to the cluster network.
 4. If the switch fails, it prints manual instructions rather than pretending.
 5. Approved Hosts are offered the K3s agent install.
+6. Approved Hosts then queue for the big one: the ~10.8 GB workspace image pulls from the master's local registry — silently, paced two laptops at a time, with a heartbeat instead of a progress bar. See [[image-prepull]].
+
+A laptop whose terminal died mid-join just re-runs the script. Join tickets are kept and re-served for 15 minutes, so a re-run never needs a second approval — and the joined-retry path repairs the registry mirror and retries a missing image on a laptop that joined but never finished pulling.
 
 ## The download counter
 

@@ -1,4 +1,4 @@
-The project was built in seven eras, each one fixing the most painful thing about the previous one. The checkpoints in `local_dev_docs/` are the receipts.
+The project was built in eight eras, each one fixing the most painful thing about the previous one. The checkpoints in `local_dev_docs/` are the receipts.
 
 ## Era 1 — One box per student (CP01–CP06)
 
@@ -28,6 +28,10 @@ Base image, workspace image, immutable tags, disk budget, Selkies 2.0.0, Fuel se
 
 LAN onboarding portal, durable panel databases, and the captive portal proven on real hardware. A stranger can now join the Wi-Fi and end up with a working page.
 
+## Era 8 — The second laptop (CP44–CP48)
+
+The done-versus-left map was refreshed against reality (CP44), and then the three items that had been "next" the longest shipped in sequence: the GPU became a schedulable cluster resource (CP45), a real second k3s agent joined from inside a Docker container and every nested-cluster warning was silenced (CP46), and the 10.8 GB image started delivering itself over the LAN through a local registry and a two-at-a-time pull queue (CP48) — proven end to end on a real second laptop.
+
 ## What the order teaches
 
 Every era began with a failure that the previous era's success exposed. Sessions were fast, so they needed isolation. Isolation worked, so laptops wanted in. Laptops joined, so the state had to survive redeploys. The [[roadmap]] is the next era, written down.
@@ -36,5 +40,5 @@ Every era began with a failure that the previous era's success exposed. Sessions
 
 ```bash
 ls local_dev_docs/checkpoint-*.md | wc -l
-# 43
+# 48
 ```

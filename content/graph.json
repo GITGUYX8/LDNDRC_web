@@ -86,7 +86,8 @@
       "blurb": "Master, Hosts, onboarding, and students on actual hardware.",
       "requires": [
         "control-panel-deploy",
-        "captive-portal"
+        "captive-portal",
+        "image-prepull"
       ]
     }
   ],
@@ -419,7 +420,8 @@
       "sources": [
         "docs/lan-onboarding-portal.md",
         "local_dev_docs/checkpoint-41-lan-onboarding-portal.md",
-        "local_dev_docs/checkpoint-43-captive-portal-live.md"
+        "local_dev_docs/checkpoint-43-captive-portal-live.md",
+        "local_dev_docs/checkpoint-48-lan-image-prepull.md"
       ],
       "verify": "curl -s http://<master-ip>:8082/api/downloads/count"
     },
@@ -449,7 +451,7 @@
       "spine": true,
       "minutes": 7,
       "glyph": "timeline",
-      "summary": "Seven eras from a shell script to a live student website.",
+      "summary": "Eight eras from a shell script to a live student website.",
       "requires": [
         "what-is-ldndrc"
       ],
@@ -468,12 +470,13 @@
       "spine": true,
       "minutes": 5,
       "glyph": "map",
-      "summary": "The honest done-versus-remaining list, in build order.",
+      "summary": "The honest done-versus-remaining list, refreshed to the Dec 2026 reality.",
       "requires": [
         "dev-timeline"
       ],
       "sources": [
-        "docs/roadmap.md"
+        "docs/roadmap.md",
+        "local_dev_docs/checkpoint-44-docs-refresh-map.md"
       ],
       "verify": "curl -s https://api.github.com/repos/<owner>/LDNDRC/commits?per_page=1"
     },
@@ -515,19 +518,22 @@
     },
     {
       "id": "gpu-timeslicing",
-      "title": "Time-slicing one GPU",
+      "title": "Sharing one GPU",
       "domain": "compute",
-      "status": "partial",
+      "status": "shipped",
       "spine": false,
       "minutes": 4,
       "glyph": "chip",
-      "summary": "A consumer GeForce pretends to be four GPUs so four students fit.",
+      "summary": "The whole RTX 4050 is one cluster resource and one session at a time owns it \u2014 plus the containerd 2.x config gotcha that made it real.",
       "requires": [
         "hardware-gate"
       ],
       "sources": [
         "README.md",
-        "local_dev_docs/checkpoint-11-gpu-optional.md"
+        "local_dev_docs/checkpoint-11-gpu-optional.md",
+        "local_dev_docs/checkpoint-45-gpu-enablement.md",
+        "manifests/nvidia-device-plugin.yaml",
+        "scripts/enable-nvidia-k3s.sh"
       ],
       "verify": "kubectl get nodes -o jsonpath='{.items[*].status.allocatable.nvidia\\.com/gpu}'"
     },
@@ -618,7 +624,8 @@
       ],
       "sources": [
         "local_dev_docs/checkpoint-31-r6-disk-spec.md",
-        "local_dev_docs/checkpoint-38-compression-record.md"
+        "local_dev_docs/checkpoint-38-compression-record.md",
+        "local_dev_docs/checkpoint-48-lan-image-prepull.md"
       ],
       "verify": "docker images | grep ldndrc"
     },
@@ -709,7 +716,8 @@
       ],
       "sources": [
         "local_dev_docs/checkpoint-25-r4-ui3-admin.md",
-        "local_dev_docs/checkpoint-26-r4-ui3-live-verify.md"
+        "local_dev_docs/checkpoint-26-r4-ui3-live-verify.md",
+        "local_dev_docs/checkpoint-48-lan-image-prepull.md"
       ],
       "verify": "open http://control.ros-platform.local/admin"
     },
@@ -803,6 +811,45 @@
         "docs/local-cluster-headlamp.md"
       ],
       "verify": "go version && node --version && docker info >/dev/null && kubectl version --client >/dev/null && k3d version >/dev/null && echo \"toolchain ready\""
+    },
+    {
+      "id": "image-prepull",
+      "title": "The image delivers itself",
+      "domain": "join",
+      "status": "shipped",
+      "minutes": 6,
+      "glyph": "layers",
+      "summary": "The 10.8 GB workspace image ships over the LAN from a registry on the master \u2014 queued, resumable, self-healing.",
+      "requires": [
+        "captive-portal",
+        "workspace-image"
+      ],
+      "sources": [
+        "local_dev_docs/checkpoint-48-lan-image-prepull.md",
+        "scripts/registry-up.sh",
+        "control-panel/internal/portal/assets/joining-cluster.sh",
+        "docs/lan-onboarding-portal.md"
+      ],
+      "verify": "curl -s http://<master-ip>:5000/v2/_catalog"
+    },
+    {
+      "id": "simulated-guest",
+      "title": "The simulated second laptop",
+      "domain": "join",
+      "status": "shipped",
+      "minutes": 5,
+      "glyph": "nodes",
+      "summary": "A real k3s agent inside a Docker container turns \u201cneeds two laptops to test\u201d into one script.",
+      "requires": [
+        "nodes-api",
+        "why-k3s"
+      ],
+      "sources": [
+        "local_dev_docs/checkpoint-46-simulated-guest-warnings.md",
+        "docs/simulation-second-laptop.md",
+        "scripts/simulated-guest.sh"
+      ],
+      "verify": "kubectl get nodes -L ldndrc/host"
     }
   ]
 }

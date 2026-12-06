@@ -32,6 +32,8 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 | Editor blank | `kubectl -n ldndrc logs <pod> -c workspace` |
 | Sim blank | `supervisorctl status` inside the pod |
 | Node never joins | `kubectl get nodes` and `K3S_JOIN_URL` |
+| Host image stuck `pulling` | re-run the join script on the laptop — the joined-retry path repairs the mirror |
+| Master IP drifted | `kubectl -n ldndrc delete pod -l app.kubernetes.io/name=ldndrc-control-panel` |
 
 ## The rule
 

@@ -58,11 +58,12 @@
 <li>Approves or denies with a reason.</li>
 <li>Shows the live download counter from the onboarding portal.</li>
 <li>Distinguishes approved from joined, so a laptop that never connected is visible.</li>
+<li>Shows each <span class="term" data-term="host" tabindex="0">Host</span>&#39;s image state — <code>pulling</code>, <code>ready</code>, or <code>pull failed</code> — fed by the pre-pull queue, so &quot;is this laptop warm yet?&quot; is a badge, not a guess.</li>
 </ul>
 <h2 id="why-it-matters">Why it matters</h2><p>Approval is the security boundary of the whole onboarding path — see <a href="nodes-api.html" class="topic-link">Register, approve, poll</a>. If only one person can perform it, and that person needs a shell, the workshop is one forgotten token away from stalling.</p>
 <h2 id="check-it-yourself">Check it yourself</h2><p>Open <code>control.ros-platform.local/admin</code> with an <span class="term" data-term="operator" tabindex="0">operator</span> login and confirm a pending request appears after <code>POST /api/nodes/register</code>.</p></div>
     <div class="verify"><div class="verify-head"><svg aria-hidden="true"><use href="#i-check"/></svg> Verify</div>
-<div class="code term"><pre><code class="hljs">open http://control.ros-platform.local/admin</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/local_dev_docs--checkpoint-25-r4-ui3-admin.html">local_dev_docs/checkpoint-25-r4-ui3-admin.md</a><a href="../library/local_dev_docs--checkpoint-26-r4-ui3-live-verify.html">local_dev_docs/checkpoint-26-r4-ui3-live-verify.md</a></div>
+<div class="code term"><pre><code class="hljs">open http://control.ros-platform.local/admin</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/local_dev_docs--checkpoint-25-r4-ui3-admin.html">local_dev_docs/checkpoint-25-r4-ui3-admin.md</a><a href="../library/local_dev_docs--checkpoint-26-r4-ui3-live-verify.html">local_dev_docs/checkpoint-26-r4-ui3-live-verify.md</a><a href="../library/local_dev_docs--checkpoint-48-lan-image-prepull.html">local_dev_docs/checkpoint-48-lan-image-prepull.md</a></div>
 </div>
 </body>
 </html>

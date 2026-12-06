@@ -348,6 +348,20 @@
       "summary": "Sharing one physical GPU between several containers by switching between them over time. It fakes separate GPUs but does not isolate memory.",
       "example": "replicas: 4",
       "match": ["time-slicing", "time slicing", "timeslicing"]
+    },
+    {
+      "id": "device-plugin",
+      "title": "Device plugin",
+      "summary": "A small daemon that tells Kubernetes what special hardware a node has. For LDNDRC, the NVIDIA plugin that advertises nvidia.com/gpu: 1 on the GPU host — and stays away from CPU-only guests.",
+      "example": "kubectl -n kube-system get pods -l name=nvidia-device-plugin-ds",
+      "match": ["device plugin"]
+    },
+    {
+      "id": "registry-mirror",
+      "title": "Registry mirror",
+      "summary": "A note in /etc/rancher/k3s/registries.yaml that redirects docker.io pulls to the master's local registry, so a Host never needs the internet to fetch the 10.8 GB session image.",
+      "example": "cat /etc/rancher/k3s/registries.yaml",
+      "match": ["registry mirror", "mirror signpost", "signpost"]
     }
   ]
 }

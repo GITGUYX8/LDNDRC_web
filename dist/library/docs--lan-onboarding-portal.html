@@ -45,7 +45,7 @@
 </svg>
 <div class="page-doc">
   <a class="back" href="../index.html#/">← back to the map</a>
-  <div class="eyebrow" style="margin-bottom:10px">source document · docs/lan-onboarding-portal.md · 8.8 KB</div>
+  <div class="eyebrow" style="margin-bottom:10px">source document · docs/lan-onboarding-portal.md · 9.9 KB</div>
 <h1 class="page-title">LAN Onboarding Portal (Connection Approval Gate)</h1>
 <div class="prose"><p>Status: <strong>implemented</strong> (checkpoint 41) and <strong>verified on real hardware</strong>
 (checkpoint 43). The soft-portal enrollment flow ships in the control panel
@@ -111,6 +111,22 @@ fallback instructions printed on any failure.</li>
 <code>K3S_INSTALL_URL</code>, default <code>https://get.k3s.io</code>). <span class="term" data-term="guest" tabindex="0">Guests</span> stop after approval —
 browser-only. Windows laptops always enroll as <span class="term" data-term="guest" tabindex="0">Guests</span> (<span class="term" data-term="k3s" tabindex="0">k3s</span> agents are Linux-only).</li>
 </ul>
+<h3 id="image-pre-pull-lan-registry-linux-hosts-only">Image pre-pull (LAN registry, Linux Hosts only)</h3><p>When the panel has <code>IMAGE_REGISTRY_URL</code> set — publish the image once with
+<code>scripts/registry-up.sh</code> on the master — an approved <span class="term" data-term="host" tabindex="0">Host</span>, after the agent install and
+<em>before</em> the Wi-Fi switch:</p>
+<ol>
+<li>Writes <code>docker.io -&gt; &lt;IMAGE_REGISTRY_URL&gt;</code> into <code>/etc/rancher/k3s/registries.yaml</code>
+(before the agent&#39;s first start; re-runs restart <code>k3s-agent</code> to pick it up).</li>
+<li>Waits for a pull slot. The approved poll carries <code>image</code>, <code>registry</code>, <code>can_pull</code> and
+<code>queue_position</code>; <code>IMAGE_PULL_CONCURRENCY</code> (default 2) <span class="term" data-term="host" tabindex="0">Hosts</span> pull at once so the
+shared Wi-Fi airtime queues instead of stampeding.</li>
+<li>Reports <code>started</code> / <code>done</code> / <code>failed</code> to <code>POST /api/nodes/{id}/pull-status</code> (the
+Instructor console shows the <span class="term" data-term="host" tabindex="0">host</span> as <em>image: pulling / ready / failed</em>), then runs
+<code>k3s crictl pull &lt;image&gt;</code> — layer-resumable, decompression inside <span class="term" data-term="containerd" tabindex="0">containerd</span>, one
+visible progress bar, no student-facing files.</li>
+</ol>
+<p>All steps are best-effort: a panel without the fields (registry not configured) simply
+skips the pre-pull and the first <span class="term" data-term="session" tabindex="0">session</span> pulls as before.</p>
 <p>The status the script displays comes exclusively from the panel — a client cannot
 assert its own approval, and actual network access is enforced by the <span class="term" data-term="gateway" tabindex="0">gateway</span>, not by
 the script or the UI.</p>

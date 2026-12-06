@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is still left — LDNDRC</title>
-<meta name="description" content="The honest done-versus-remaining list, in build order.">
+<meta name="description" content="The honest done-versus-remaining list, refreshed to the Dec 2026 reality.">
 <link rel="stylesheet" href="../assets/theme.css">
 <script defer src="../assets/glossary.js"></script>
 <script defer src="../assets/tooltip.js"></script>
@@ -51,7 +51,7 @@
       <span>5 min</span>
     </div>
     <h1 class="page-title">What is still left</h1>
-    <p style="color:var(--text-soft);font-size:1.05rem;line-height:1.55;margin:0 0 18px">The honest done-versus-remaining list, in build order.</p>
+    <p style="color:var(--text-soft);font-size:1.05rem;line-height:1.55;margin:0 0 18px">The honest done-versus-remaining list, refreshed to the Dec 2026 reality.</p>
     <div class="prose"><p>The roadmap is written in plain language on purpose. It is the document that keeps the project honest about the difference between &quot;it works on my machine&quot; and &quot;a room of students can use it&quot;.</p>
 <h2 id="the-status-map">The status map</h2><table>
 <thead>
@@ -73,12 +73,12 @@
 <td>Missing — real remaining work</td>
 </tr>
 </tbody></table>
-<h2 id="the-seven-tracks">The seven tracks</h2><table>
+<h2 id="where-the-tracks-stand-dec-2026">Where the tracks stand (Dec 2026)</h2><table>
 <thead>
 <tr>
 <th>Track</th>
 <th>State</th>
-<th>What remains</th>
+<th>Note</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -88,28 +88,28 @@
 </tr>
 <tr>
 <td><strong>R2</strong> Memory</td>
-<td>partial</td>
-<td>move <span class="term" data-term="session" tabindex="0">sessions</span> and approvals off <code>emptyDir</code> onto durable storage</td>
+<td>done</td>
+<td>full-disk <span class="term" data-term="session" tabindex="0">sessions</span> survived a <span class="term" data-term="pod" tabindex="0">pod</span> delete <em>and</em> a reboot (CP42)</td>
 </tr>
 <tr>
 <td><strong>R3</strong> Click safety</td>
-<td>shipped</td>
-<td>login exempted from the <span class="term" data-term="csrf" tabindex="0">CSRF</span> check (fixed and verified live)</td>
+<td>done</td>
+<td>login exempted from <span class="term" data-term="csrf" tabindex="0">CSRF</span>, fixed and verified live (CP40)</td>
 </tr>
 <tr>
 <td><strong>R4</strong> Student site</td>
-<td>done</td>
-<td>pretty 3D viewer instead of a raw data frame</td>
+<td>mostly done</td>
+<td>the pretty 3D viewer is the remaining slice — the sim streams data, the browser view is not the final one</td>
 </tr>
 <tr>
 <td><strong>R5</strong> Welcoming laptops</td>
-<td>partial</td>
-<td>full two-laptop install rehearsal</td>
+<td>mostly done</td>
+<td>portal live (CP41/43), simulated second laptop live (CP46), image pre-pull proven on a real second laptop (CP48)</td>
 </tr>
 <tr>
 <td><strong>R6</strong> Real robot world</td>
 <td>done</td>
-<td>share-faster follow-ups</td>
+<td>10.8 GB image, live sim, GPU <span class="term" data-term="session" tabindex="0">sessions</span> on the RTX 4050 (CP45)</td>
 </tr>
 <tr>
 <td><strong>R7 + P5/P6</strong></td>
@@ -117,17 +117,18 @@
 <td>encryption, limits, dashboards, Windows path, tidy docs</td>
 </tr>
 </tbody></table>
-<h2 id="the-next-four-things-in-order">The next four things, in order</h2><ol>
-<li>Durable state — losing <span class="term" data-term="session" tabindex="0">sessions</span> on a redeploy is the most embarrassing failure left.</li>
-<li>The pretty viewer — the sim streams data, but the browser view is not the final one.</li>
-<li>Two-laptop join — the join path is proven in pieces, not end to end.</li>
-<li>R7 hardening — encryption at rest, resource limits, <span class="term" data-term="operator" tabindex="0">operator</span> dashboards.</li>
+<p>The map itself was refreshed in checkpoint 44 against the repo and the live cluster, row by row — the login fix and R2-final were still marked &quot;next&quot; in a document written three weeks before they shipped. That decay is exactly why this page exists.</p>
+<h2 id="the-next-things-in-order">The next things, in order</h2><ol>
+<li><strong>The pretty viewer.</strong> The sim streams data; the browser view is not the final one.</li>
+<li><strong>Second-laptop polish.</strong> Deny-and-expire for approved-but-never-joined <span class="term" data-term="node" tabindex="0">nodes</span>, formal transfer timings (Wi-Fi vs wired), image slimming — the ~1–1.5 GB candidates are already measured.</li>
+<li><strong>Ops debt.</strong> <code>systemctl enable k3s</code> at boot, a DHCP reservation for the master&#39;s drifting address, orphaned <span class="term" data-term="session" tabindex="0">session</span> <span class="term" data-term="deployment" tabindex="0">deployments</span>, the dead in-cluster <span class="term" data-term="service" tabindex="0">service</span> VIP.</li>
+<li><strong>R7 hardening.</strong> Encryption at rest, resource limits, <span class="term" data-term="operator" tabindex="0">operator</span> dashboards, the Windows path.</li>
 </ol>
 <h2 id="why-this-page-exists">Why this page exists</h2><p>Because &quot;done&quot; is a claim, and claims decay. Every row here is tied to a checkpoint or a live verification elsewhere in this map. If a row has no proof, it is not done — that is the rule from <a href="dev-timeline.html" class="topic-link">How it was built, in order</a>, applied forward.</p>
 <h2 id="check-it-yourself">Check it yourself</h2><div class="code term" data-lang="bash"><span class="lang-tag">bash</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-bash">git <span class="hljs-built_in">log</span> --oneline -15
-<span class="hljs-built_in">ls</span> local_dev_docs/checkpoint-4*.md</code></pre></div><p>Read the last few checkpoints and compare them to the table. Where they disagree, the checkpoints win.</p></div>
+<span class="hljs-built_in">ls</span> local_dev_docs/checkpoint-4*.md | <span class="hljs-built_in">wc</span> -l</code></pre></div><p>Read the last few checkpoints and compare them to the table. Where they disagree, the checkpoints win.</p></div>
     <div class="verify"><div class="verify-head"><svg aria-hidden="true"><use href="#i-check"/></svg> Verify</div>
-<div class="code term"><pre><code class="hljs">curl -s https://api.github.com/repos/&lt;owner&gt;/LDNDRC/commits?per_page=1</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/docs--roadmap.html">docs/roadmap.md</a></div>
+<div class="code term"><pre><code class="hljs">curl -s https://api.github.com/repos/&lt;owner&gt;/LDNDRC/commits?per_page=1</code></pre></div></div><div class="source-list"><span class="eyebrow">Sources</span><a href="../library/docs--roadmap.html">docs/roadmap.md</a><a href="../library/local_dev_docs--checkpoint-44-docs-refresh-map.html">local_dev_docs/checkpoint-44-docs-refresh-map.md</a></div>
 </div>
 </body>
 </html>

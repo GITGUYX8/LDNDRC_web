@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 46 — simulated guest joined; nested-cluster warnings fixed — LDNDRC library</title>
+<meta name="description" content="Source document: local_dev_docs/checkpoint-46-simulated-guest-warnings.md">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/glossary.js"></script>
+<script defer src="../assets/tooltip.js"></script>
+<script defer src="../assets/vendor/mermaid.min.js"></script>
+<script defer src="../assets/mermaid-viewer.js"></script>
+
+</head>
+<body class="standalone">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 9v8l10 5V14zM22 9l-10 5v8l10-5z"/></symbol>
+    <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M12 7.6v4M11 12H7L5.6 15.4M13 12h4l1.4 3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M5 19c0-6 3.5-7 7-7s7-1 7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="7" r="2.4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 9l3 3-3 3M12.5 15H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M3 8h13l-3.5-3.5M21 16H8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l9 9M16.5 16.5l2-2M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 3h11v18H5z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="13" cy="12" r="1.2"/><path d="M19 5v14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10.5" width="18" height="4.5" rx="1.2"/><rect x="3" y="17" width="18" height="3.5" rx="1.2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-timeline" viewBox="0 0 24 24"><path d="M2 12h20" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18" cy="12" r="2.2"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13l-5-5M18 12l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<div class="page-doc">
+  <a class="back" href="../index.html#/">← back to the map</a>
+  <div class="eyebrow" style="margin-bottom:10px">source document · local_dev_docs/checkpoint-46-simulated-guest-warnings.md · 2.9 KB</div>
+<h1 class="page-title">Checkpoint 46 — simulated guest joined; nested-cluster warnings fixed</h1>
+<div class="prose"><h2 id="result">Result</h2><p>The simulated second laptop is live as a real <span class="term" data-term="k3s" tabindex="0">k3s</span> agent inside <span class="term" data-term="docker" tabindex="0">Docker</span>:</p>
+<div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">ldndrc-1d307f47   Ready   role   172.17.0.2   v1.37.2+k3s1</code></pre></div><p>The <span class="term" data-term="guest" tabindex="0">guest</span> was registered through the panel, approved, received a short-lived
+<span class="term" data-term="k3s" tabindex="0">k3s</span> ticket, installed <code>k3s-agent</code> inside the privileged Ubuntu container, and
+was labeled by the panel watcher with:</p>
+<div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">node-role.kubernetes.io/role=host
+ldndrc/host=true</code></pre></div><h2 id="warnings-investigated">Warnings investigated</h2><h3 id="nvidia-device-plugin-on-the-guest">NVIDIA device plugin on the guest</h3><p>The plugin was previously scheduled on every <span class="term" data-term="node" tabindex="0">node</span>. On the CPU-only <span class="term" data-term="guest" tabindex="0">guest</span> it
+reported:</p>
+<div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">Incompatible strategy detected auto
+No devices found. Waiting indefinitely.</code></pre></div><p>The manifest now selects only <code>ldndrc/gpu=true</code> <span class="term" data-term="node" tabindex="0">nodes</span>. The real <span class="term" data-term="host" tabindex="0">host</span> <code>hari</code> is
+labeled with that value; the <span class="term" data-term="guest" tabindex="0">guest</span> is not. The <span class="term" data-term="host" tabindex="0">host</span> plugin is <code>1/1 Running</code>,
+and the <span class="term" data-term="guest" tabindex="0">guest</span> plugin <span class="term" data-term="pod" tabindex="0">pod</span> is gone.</p>
+<h3 id="nested-servicelb-traefik">Nested ServiceLB / Traefik</h3><p><span class="term" data-term="k3s" tabindex="0">k3s</span> ServiceLB tried to run its <span class="term" data-term="host" tabindex="0">host</span>-port 80/443 proxy on the <span class="term" data-term="docker" tabindex="0">Docker</span> <span class="term" data-term="guest" tabindex="0">guest</span>.
+That produced <code>svclb-traefik</code> CrashLoopBackOff because nested iptables and
+<span class="term" data-term="host" tabindex="0">host</span>-port ownership are not a useful <span class="term" data-term="ingress" tabindex="0">ingress</span> path for this simulation.</p>
+<p>ServiceLB is now in allow-list mode: only <code>hari</code> has
+<code>svccontroller.k3s.cattle.io/enablelb=true</code>. The <span class="term" data-term="guest" tabindex="0">guest</span> no longer receives an
+<code>svclb-traefik</code> <span class="term" data-term="pod" tabindex="0">pod</span>; the <span class="term" data-term="host" tabindex="0">host</span> <span class="term" data-term="traefik" tabindex="0">Traefik</span> <span class="term" data-term="pod" tabindex="0">pod</span> is <code>2/2 Running</code>.</p>
+<h3 id="metrics-server">Metrics-server</h3><p>The <span class="term" data-term="host" tabindex="0">host</span> could reach the <span class="term" data-term="guest" tabindex="0">guest</span> <span class="term" data-term="kubelet" tabindex="0">kubelet</span> directly, but a normal <span class="term" data-term="pod" tabindex="0">pod</span> could not
+cross <span class="term" data-term="docker" tabindex="0">Docker</span>&#39;s bridge isolation to <code>172.17.0.2:10250</code>. UFW route rules alone
+did not fix that nested path.</p>
+<p>The packaged metrics-server manifest was durably adjusted on the <span class="term" data-term="k3s" tabindex="0">k3s</span> <span class="term" data-term="host" tabindex="0">host</span>:</p>
+<ul>
+<li><code>hostNetwork: true</code></li>
+<li><code>dnsPolicy: ClusterFirstWithHostNet</code></li>
+<li>scheduled on <code>hari</code></li>
+<li>serving port changed from <code>10250</code> to <code>4443</code> to avoid the <span class="term" data-term="host" tabindex="0">host</span> <span class="term" data-term="kubelet" tabindex="0">kubelet</span></li>
+</ul>
+<p>Proof:</p>
+<div class="code term" data-lang="text"><span class="lang-tag">text</span><button class="copy" data-copy aria-label="Copy code"><svg aria-hidden="true"><use href="#i-copy"/></svg></button><pre><code class="hljs language-text">$ kubectl top nodes
+NAME              CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+hari              1724m        14%      8273Mi          52%
+ldndrc-1d307f47   1760m        14%      8263Mi          52%</code></pre></div><p><span class="term" data-term="headlamp" tabindex="0">Headlamp</span> can now show resource metrics for both <span class="term" data-term="node" tabindex="0">nodes</span>.</p>
+<h2 id="current-cluster-state">Current cluster state</h2><ul>
+<li><code>hari</code>: Ready, GPU plugin Running, ServiceLB <span class="term" data-term="host" tabindex="0">host</span></li>
+<li><code>ldndrc-1d307f47</code>: Ready, CPU-only simulated <span class="term" data-term="guest" tabindex="0">guest</span></li>
+<li>no current CrashLoopBackOff, Error, or Pending <span class="term" data-term="pod" tabindex="0">pods</span></li>
+<li>the old warning events remain in <span class="term" data-term="kubernetes" tabindex="0">Kubernetes</span> event history; they are stale
+records from before the fixes, not current failures</li>
+</ul>
+<h2 id="code-changes">Code changes</h2><ul>
+<li><code>manifests/nvidia-device-plugin.yaml</code>: GPU <span class="term" data-term="node" tabindex="0">node</span> selector</li>
+<li><code>control-panel/internal/portal/assets/joining-cluster.sh</code>: passes the
+panel-issued <code>--node-name</code>, allowing the watcher to label the joined <span class="term" data-term="node" tabindex="0">node</span></li>
+<li><code>scripts/simulated-guest.sh</code> and <code>images/simulated-guest/Dockerfile</code>:
+reproducible <span class="term" data-term="systemd" tabindex="0">systemd</span>-enabled <span class="term" data-term="guest" tabindex="0">guest</span> harness</li>
+<li><code>docs/simulation-second-laptop.md</code>: status updated to live simulation</li>
+</ul>
+<p>The <span class="term" data-term="host" tabindex="0">host</span>-local <span class="term" data-term="k3s" tabindex="0">k3s</span> metrics-server manifest and <span class="term" data-term="node" tabindex="0">node</span> labels are live-machine
+configuration, not repository manifests.</p>
+</div>
+</div>
+</body>
+</html>
